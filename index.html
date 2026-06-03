@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>效率筆記本 - 找回行動的節奏</title>
+    <style>
+        :root {
+            --bg: #F8F6F2;
+            --card-bg: #ffffff;
+            --primary: #7EA6C9; /* 霧藍色 */
+            --secondary: #7EA6C9;
+            --accent: #F6C9D2; /* 淡粉色 */
+            --text: #333333;
+            --shadow: rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 導覽列 */
+        nav {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(248, 246, 242, 0.9);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* 首頁標題 */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: radial-gradient(circle at center, #ffffff 0%, #F8F6F2 100%);
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+        }
+
+        .slogan {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(126, 166, 201, 0.3);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background: #6b93b8;
+        }
+
+        /* 通用區塊樣式 */
+        section {
+            padding: 100px 10%;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--secondary);
+        }
+
+        /* 介紹區 */
+        .intro-text {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow);
+            border-left: 8px solid var(--accent);
+        }
+
+        /* 原因分析 */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* 解決方法 */
+        .solution-step {
+            margin-bottom: 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .step-tag {
+            background: var(--secondary);
+            width: fit-content;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        .example {
+            background: rgba(246, 201, 210, 0.2);
+            padding: 15px;
+            border-left: 4px solid var(--accent);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* 互動 Checklist */
+        .checklist {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 700px;
+            box-shadow: 0 4px 20px var(--shadow);
+            margin: 0 auto;
+        }
+
+        .quiz-item {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .quiz-item p {
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .options-group {
+            display: flex;
+            gap: 15px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .options-group input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* 7天挑戰 */
+        .challenge-board {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .day {
+            aspect-ratio: 1;
+            background: #E5E9F0;
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .day:hover { background: var(--secondary); }
+
+        /* 待辦清單樣式 */
+        .todo-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .todo-input {
+            flex: 1;
+            border: none;
+            border-bottom: 2px solid #E5E9F0;
+            padding: 10px 0;
+            font-size: 1.1rem;
+            background: transparent;
+            color: var(--text);
+            transition: border-bottom-color 0.3s;
+        }
+
+        .todo-input:focus {
+            outline: none;
+            border-bottom-color: var(--primary);
+        }
+
+        .todo-input.completed {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+
+        .todo-checkbox {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .delete-todo {
+            background: none;
+            border: none;
+            color: #ccc;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 5px;
+            transition: color 0.3s;
+        }
+        .delete-todo:hover { color: #ff8080; }
+
+        .add-todo-btn {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 1px dashed var(--primary);
+            color: var(--primary);
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        .add-todo-btn:hover { background: rgba(126, 166, 201, 0.1); }
+
+        /* 專注計時器樣式 */
+        .focus-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px var(--shadow);
+            text-align: center;
+        }
+
+        .timer-display {
+            font-size: 5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 20px 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .focus-hint {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            min-height: 1.6em;
+        }
+
+        /* 專注模式全螢幕層樣式 */
+        #focus-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(248, 246, 242, 0.98); /* 背景變淡且純淨 */
+            backdrop-filter: blur(15px); /* 毛玻璃效果減少後方干擾 */
+            z-index: 2000;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #focus-overlay.active {
+            display: flex;
+        }
+
+        #focus-overlay .timer-display {
+            font-size: 10rem;
+            margin-bottom: 20px;
+        }
+
+        .exit-focus {
+            margin-top: 60px;
+            color: #aaa;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .focus-state {
+            display: none;
+        }
+
+        .focus-state.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 結語 */
+        footer {
+            padding: 100px 10%;
+            text-align: center;
+            background: linear-gradient(to top, #ffffff, var(--bg));
+        }
+
+        .footer-power {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .challenge-board { grid-template-columns: repeat(4, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">效率筆記本.</div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header>
+        <h1>效率筆記本</h1>
+        <p class="slogan">從容地面對每一項任務，建立適合自己的行動步調。</p>
+        <p style="margin-bottom: 2rem; opacity: 0.7;">不需要一次做到完美，我們從現在開始就好。</p>
+        <a href="#solutions" class="btn">開始建立習慣</a>
+    </header>
+
+    <!-- Intro Section -->
+    <section>
+        <h2>理解拖延的狀態</h2>
+        <div class="intro-text">
+            拖延往往不是因為懶惰，而是當眼前的任務讓我們感到焦慮、或是目標太過模糊時，大腦直覺地選擇了避開不適感。<br><br>
+            這是一種常見的心理機制。我們可能在處理複雜的報告前，突然決定去整理雜亂的桌面，這其實是我們在試圖找回控制感。理解這點後，我們就能用更溫和的方式，引導自己重新進入專注。
+        </div>
+    </section>
+
+    <!-- Causes Section -->
+    <section>
+        <h2>為什麼行動變難了？</h2>
+        <div class="grid-3">
+            <div class="card">
+                <h3>1. 過度追求完美</h3>
+                <p>因為擔心結果不夠好，所以遲遲不敢邁出第一步。其實，「完成」遠比「完美」更重要。</p>
+            </div>
+            <div class="card">
+                <h3>2. 任務過於龐大</h3>
+                <p>面對模糊且龐大的目標，大腦容易感到疲憊。將它拆解成可執行的小步驟，會讓行動變得輕鬆許多。</p>
+            </div>
+            <div class="card">
+                <h3>3. 環境干擾過多</h3>
+                <p>專注力是稀缺資源。當環境中充斥著即時通知與干擾時，我們很難維持長期的深度工作狀態。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section id="solutions">
+        <h2>適合日常的實踐方法</h2>
+        
+        <div class="solution-step">
+            <div class="step-tag">方法 A</div>
+            <h3>兩分鐘法則</h3>
+            <p><strong>執行步驟：</strong> 如果這件事可以在兩分鐘內完成，那就現在動手。不要將它列入清單，直接處理掉它。</p>
+            <div class="example">
+                範例：回覆一封確認信、把桌上的咖啡杯拿去洗、或是整理幾張散亂的收據。
+            </div>
+        </div>
+
+        <div class="solution-step">
+            <div class="step-tag">方法 B</div>
+            <h3>專注時段設定</h3>
+            <p><strong>執行步驟：</strong> 設定 25 分鐘的專注時段，這段時間內只處理預定的任務，結束後給予自己 5 分鐘的喘息時間。</p>
+            <div class="example">
+                範例：在工作時開啟勿擾模式，並專注於目前的段落，直到鬧鐘響起。
+            </div>
+        </div>
+
+        <div class="solution-step">
+            <div class="step-tag">方法 C</div>
+            <h3>微小目標拆解</h3>
+            <p><strong>執行步驟：</strong> 將龐大的目標細分成「現在就能做」的小任務，小到讓大腦不會感到壓力。</p>
+            <div class="example">
+                範例：與其計畫「寫完期末報告」，不如改成「打開文件檔 → 寫下標題 → 列出三個重點大綱」。
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Section -->
+    <section>
+        <h2>了解目前的狀態</h2>
+        <div class="checklist" id="quiz-container">
+            <!-- 10 題診斷 -->
+            <div class="quiz-item">
+                <p>1. 我常常說「等一下再做」，結果就真的沒做。</p>
+                <div class="options">
+                    <span>從不</span>
+                    <div class="options-group">
+                        <input type="radio" name="q1" value="1">
+                        <input type="radio" name="q1" value="2">
+                        <input type="radio" name="q1" value="3">
+                        <input type="radio" name="q1" value="4">
+                        <input type="radio" name="q1" value="5">
+                    </div>
+                    <span>經常</span>
+                </div>
+            </div>
+            <div class="quiz-item">
+                <p>2. 我會先滑手機，然後才開始做正事。</p>
+                <div class="options">
+                    <span>從不</span>
+                    <div class="options-group">
+                        <input type="radio" name="q2" value="1"><input type="radio" name="q2" value="2"><input type="radio" name="q2" value="3"><input type="radio" name="q2" value="4"><input type="radio" name="q2" value="5">
+                    </div>
+                    <span>總是</span>
+                </div>
+            </div>
+            <div class="quiz-item">
+                <p>3. 明明事情不難，但我還是拖很久才開始。</p>
+                <div class="options">
+                    <span>從不</span>
+                    <div class="options-group">
+                        <input type="radio" name="q3" value="1"><input type="radio" name="q3" value="2"><input type="radio" name="q3" value="3"><input type="radio" name="q3" value="4"><input type="radio" name="q3" value="5">
+                    </div>
+                    <span>總是</span>
+                </div>
+            </div>
+            <div class="quiz-item">
+                <p>4. 我常常等到最後一刻才開始趕作業或報告。</p>
+                <div class="options">
+                    <span>從不</span>
+                    <div class="options-group">
+                        <input type="radio" name="q4" value="1"><input type="radio" name="q4" value="2"><input type="radio" name="q4" value="3"><input type="radio" name="q4" value="4"><input type="radio" name="q4" value="5">
+                    </div>
+                    <span>總是</span>
+                </div>
+            </div>
+            <div class="quiz-item">
+                <p>5. 我覺得「時間還很多」，但其實已經快來不及。</p>
+                <div class="options">
+                    <span>從不</span>
+                    <div class="options-group">
+                        <input type="radio" name="q5" value="1"><input type="radio" name="q5" value="2"><input type="radio" name="q5" value="3"><input type="radio" name="q5" value="4"><input type="radio" name="q5" value="5">
+                    </div>
+                    <span>總是</span>
+                </div>
+            </div>
+            <div class="quiz-item">
+                <p>6. 我做事前會花很多時間想，但很少真的開始。</p>
+                <div class="options">
+                    <span>從不</span>
+                    <div class="options-group">
+                        <input type="radio" name="q6" value="1"><input type="radio" name="q6" value="2"><input type="radio" name="q6" value="3"><input type="radio" name="q6" value="4"><input type="radio" name="q6" value="5">
+                    </div>
+                    <span>總是</span>
+                </div>
+            </div>
+            <div class="quiz-item">
+                <p>7. 我很容易被手機、社群或影片吸走注意力。</p>
+                <div class="options">
+                    <span>從不</span>
+                    <div class="options-group">
+                        <input type="radio" name="q7" value="1"><input type="radio" name="q7" value="2"><input type="radio" name="q7" value="3"><input type="radio" name="q7" value="4"><input type="radio" name="q7" value="5">
+                    </div>
+                    <span>總是</span>
+                </div>
+            </div>
+            <div class="quiz-item">
+                <p>8. 我常常邊做邊分心，效率很低。</p>
+                <div class="options">
+                    <span>從不</span>
+                    <div class="options-group">
+                        <input type="radio" name="q8" value="1"><input type="radio" name="q8" value="2"><input type="radio" name="q8" value="3"><input type="radio" name="q8" value="4"><input type="radio" name="q8" value="5">
+                    </div>
+                    <span>總是</span>
+                </div>
+            </div>
+            <div class="quiz-item">
+                <p>9. 我做完事情後常後悔「早知道早點開始」。</p>
+                <div class="options">
+                    <span>從不</span>
+                    <div class="options-group">
+                        <input type="radio" name="q9" value="1"><input type="radio" name="q9" value="2"><input type="radio" name="q9" value="3"><input type="radio" name="q9" value="4"><input type="radio" name="q9" value="5">
+                    </div>
+                    <span>總是</span>
+                </div>
+            </div>
+            <div class="quiz-item">
+                <p>10. 我知道自己在拖延，但還是改不過來。</p>
+                <div class="options">
+                    <span>從不</span>
+                    <div class="options-group">
+                        <input type="radio" name="q10" value="1"><input type="radio" name="q10" value="2"><input type="radio" name="q10" value="3"><input type="radio" name="q10" value="4"><input type="radio" name="q10" value="5">
+                    </div>
+                    <span>總是</span>
+                </div>
+            </div>
+            <div id="result-area" style="text-align: center; margin-top: 30px;">
+                <button class="btn" style="border:none; cursor:pointer;" onclick="calculateScore()">了解評估結果</button>
+                <p id="result-msg" style="margin-top:20px; color: var(--primary); font-weight: bold; font-size: 1.2rem;"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7-Day Challenge -->
+    <section>
+        <h2>7 天行動計畫</h2>
+        <p style="text-align: center; max-width: 600px; margin: 0 auto 20px; opacity: 0.9;">
+            從微小的改變開始，逐步建立穩定且持久的習慣。<br>
+            點擊下方格子，領取當日的行動指令。
+        </p>
+        <div class="challenge-board">
+            <div class="day" onclick="alert('Day 1｜只要開始（破冰）\n目標：不要想完成，只要開始\n\n任務：只做 5 分鐘正事，或只打開作業／書本。\n重點：讓大腦習慣「我會開始」。')">1</div>
+            <div class="day" onclick="alert('Day 2｜降低抗拒\n目標：讓事情變簡單\n\n任務：把任務拆到最小（例如：寫報告 → 只寫標題或第一句）。\n重點：降低「不想做」的門檻。')">2</div>
+            <div class="day" onclick="alert('Day 3｜切斷干擾\n目標：減少分心\n\n任務：手機放遠、關閉通知、只保留一個工作畫面。\n重點：建立專注環境。')">3</div>
+            <div class="day" onclick="alert('Day 4｜建立專注時間\n目標：開始維持專注\n\n任務：使用 25 分鐘專注（番茄鐘）完成一個小任務。\n重點：訓練穩定專注力力。')">4</div>
+            <div class="day" onclick="alert('Day 5｜完成一件完整小事\n目標：體驗完成感\n\n任務：選一個小任務做到結束（例如：寫一頁筆記或一段報告）。\n重點：建立成就感。')">5</div>
+            <div class="day" onclick="alert('Day 6｜抗拖延練習\n目標：減少「等一下」\n\n任務：想到就做，2 分鐘內開始，不給自己拖延空間。\n重點：打破拖延反射。')">6</div>
+            <div class="day" onclick="alert('Day 7｜建立自己的系統\n目標：整理方法並內化\n\n任務：回顧哪一天最有效？哪個方法最適合自己？未來如何持續執行？\n重點：讓自律變成習慣。')">7</div>
+        </div>
+    </section>
+
+    <!-- To-do List Section -->
+    <section id="daily-todo">
+        <h2>今日待辦清單</h2>
+        <div class="checklist" style="max-width: 500px;">
+            <p style="text-align: center; margin-bottom: 30px; color: #666; font-size: 0.9rem;">
+                記錄今天最重要的任務。<br>未完成的項目將自動保留至隔天。
+            </p>
+            <div id="todo-container">
+                <!-- 由 JavaScript 動態產生 -->
+            </div>
+            <button class="add-todo-btn" onclick="addTask()">+ 新增待辦事項</button>
+        </div>
+    </section>
+
+    <!-- Timer Section -->
+    <section id="focus-tool">
+        <h2>5 分鐘行動實驗</h2>
+        <div class="focus-container">
+            <!-- 初始狀態 -->
+            <div id="state-start" class="focus-state active">
+                <p class="focus-hint">給自己一個機會，只嘗試五分鐘。</p>
+                <button class="btn" style="border:none; cursor:pointer;" onclick="startFocusTimer()">開始 5 分鐘</button>
+            </div>
+
+            <!-- 計時狀態 -->
+            <div id="state-timer" class="focus-state">
+                <p class="focus-hint">先做 5 分鐘就好，不需要一次完成。</p>
+                <div class="timer-display" id="timer-text">05:00</div>
+            </div>
+
+            <!-- 反饋狀態 -->
+            <div id="state-feedback" class="focus-state">
+                <p class="focus-hint">這 5 分鐘，你有完成原本想做的事嗎？</p>
+                <div class="btn-group">
+                    <button class="btn" style="border:none; cursor:pointer;" onclick="showFocusResult(true)">我完成了</button>
+                    <button class="btn" style="border:none; cursor:pointer; background: #94a3b8;" onclick="showFocusResult(false)">還沒完成</button>
+                </div>
+            </div>
+
+            <!-- 結果狀態 -->
+            <div id="state-result" class="focus-state">
+                <p id="result-text" class="focus-hint" style="font-weight: 500; color: #B794F4;"></p>
+                <div class="btn-group">
+                    <button class="btn" style="border:none; cursor:pointer; background: var(--accent); color: var(--text);" onclick="resetFocusTimer()">再次開始</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 全螢幕專注層 -->
+    <div id="focus-overlay">
+        <div class="timer-display" id="overlay-timer-text">05:00</div>
+        <p class="focus-hint">先做 5 分鐘就好，不需要一次完成。</p>
+        <div class="exit-focus" onclick="exitFocusMode()">退出專注模式</div>
+    </div>
+
+    <!-- Conclusion Section -->
+    <footer>
+        <div class="footer-power">好了，別看了。</div>
+        <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto 30px;">
+            網頁看完了，知識進腦袋了（大概 5% 吧）。 <br>
+            現在，關掉這個視窗，去面對那個讓你心煩意亂的任務。 <br>
+            **你不是沒能力，你只是需要一個開始。**
+        </p>
+        <p style="opacity: 0.5;">（如果你還想繼續往下捲，代表你真的在拖延。快滾去工作！）</p>
+    </footer>
+
+    <script>
+        function calculateScore() {
+            const selections = document.querySelectorAll('input[type="radio"]:checked');
+            const resultMsg = document.getElementById('result-msg');
+
+            if (selections.length < 10) {
+                resultMsg.innerText = "請完成所有題目再查看結果喔！（別再拖延了XD）";
+                resultMsg.style.color = "#B794F4"; // 改為更淡、更柔和的紫色
+                return;
+            }
+
+            let score = 0;
+            selections.forEach(radio => {
+                score += parseInt(radio.value);
+            });
+
+            let diagnosis = "";
+            if (score <= 15) {
+                diagnosis = `得分：${score} - 【拖延免疫者】。你是稀有物種！請保持這份自律，並遠離我們這些凡人。`;
+            } else if (score <= 25) {
+                diagnosis = `得分：${score} - 【輕微拖延】。你只是偶爾想偷懶，算是一般正常人類，別太擔心。`;
+            } else if (score <= 35) {
+                diagnosis = `得分：${score} - 【中度拖延】。大腦裡的小猴子開始搶方向盤了！快去看看下面的解決方案。`;
+            } else if (score <= 45) {
+                diagnosis = `得分：${score} - 【重度拖延】。你已經快住在 Deadline 旁邊了，再不行動就要被猴子吃掉了。`;
+            } else {
+                diagnosis = `得分：${score} - 【拖延症末期】。恭喜你，你就是拖延症本人。請立即切換到 Day 1 挑戰，別猶豫！`;
+            }
+
+            resultMsg.innerText = diagnosis;
+            resultMsg.style.color = "var(--primary)";
+        }
+
+        // To-do List 邏輯
+        const todoContainer = document.getElementById('todo-container');
+        
+        function loadTodos() {
+            const savedData = JSON.parse(localStorage.getItem('efficiency-notebook-todos') || '{}');
+            const today = new Date().toLocaleDateString();
+            let tasks = savedData.tasks || [];
+            
+            // 跨天檢查：如果是新的一天，保留未完成的，清除已完成的
+            if (savedData.date && savedData.date !== today) {
+                tasks = tasks.filter(t => !t.completed && t.text.trim() !== "");
+            }
+            
+            if (tasks.length === 0) {
+                tasks.push({ text: "", completed: false });
+            }
+            renderTodos(tasks);
+        }
+
+        function renderTodos(tasks) {
+            todoContainer.innerHTML = '';
+            tasks.forEach((task, index) => {
+                const div = document.createElement('div');
+                div.className = 'todo-item';
+                
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.className = 'todo-checkbox';
+                checkbox.checked = task.completed;
+                
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'todo-input' + (task.completed ? ' completed' : '');
+                input.value = task.text;
+                input.placeholder = `待辦事項...`;
+                
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'delete-todo';
+                deleteBtn.innerHTML = '&times;';
+                deleteBtn.onclick = () => {
+                    div.remove();
+                    saveTodos();
+                };
+
+                checkbox.onchange = () => {
+                    input.classList.toggle('completed', checkbox.checked);
+                    saveTodos();
+                };
+                input.oninput = () => saveTodos();
+
+                div.appendChild(checkbox);
+                div.appendChild(input);
+                div.appendChild(deleteBtn);
+                todoContainer.appendChild(div);
+            });
+        }
+
+        function addTask() {
+            const items = document.querySelectorAll('.todo-item');
+            const tasks = Array.from(items).map(item => ({
+                text: item.querySelector('.todo-input').value,
+                completed: item.querySelector('.todo-checkbox').checked
+            }));
+            tasks.push({ text: "", completed: false });
+            renderTodos(tasks);
+            saveTodos();
+        }
+
+        function saveTodos() {
+            const items = document.querySelectorAll('.todo-item');
+            const tasks = Array.from(items).map(item => ({
+                text: item.querySelector('.todo-input').value,
+                completed: item.querySelector('.todo-checkbox').checked
+            }));
+            localStorage.setItem('efficiency-notebook-todos', JSON.stringify({
+                date: new Date().toLocaleDateString(),
+                tasks: tasks
+            }));
+        }
+
+        // 初始化加載
+        window.addEventListener('load', loadTodos);
+
+        // 專注計時器邏輯
+        let timerInterval;
+        let secondsLeft = 300;
+
+        function switchState(targetId) {
+            document.querySelectorAll('.focus-state').forEach(el => el.classList.remove('active'));
+            document.getElementById(targetId).classList.add('active');
+        }
+
+        function startFocusTimer() {
+            // 開啟專注模式全螢幕層
+            document.getElementById('focus-overlay').classList.add('active');
+            document.body.style.overflow = 'hidden'; // 防止捲動
+
+            switchState('state-timer');
+            secondsLeft = 300;
+            updateTimerDisplay();
+
+            timerInterval = setInterval(() => {
+                secondsLeft--;
+                updateTimerDisplay();
+
+                if (secondsLeft <= 0) {
+                    clearInterval(timerInterval);
+                    // 關閉專注模式全螢幕層
+                    document.getElementById('focus-overlay').classList.remove('active');
+                    document.body.style.overflow = '';
+                    switchState('state-feedback');
+                }
+            }, 1000);
+        }
+
+        function exitFocusMode() {
+            clearInterval(timerInterval);
+            document.getElementById('focus-overlay').classList.remove('active');
+            document.body.style.overflow = '';
+            resetFocusTimer();
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(secondsLeft / 60);
+            const secs = secondsLeft % 60;
+            const timeString = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            
+            document.getElementById('timer-text').innerText = timeString;
+            // 同步更新全螢幕層中的時間
+            document.getElementById('overlay-timer-text').innerText = timeString;
+        }
+
+        function showFocusResult(isFinished) {
+            const resultText = document.getElementById('result-text');
+            if (isFinished) {
+                resultText.innerText = "做得不錯，你已經開始行動了。";
+            } else {
+                resultText.innerText = "沒關係，能開始本身就是進步。";
+            }
+            switchState('state-result');
+        }
+
+        function resetFocusTimer() {
+            clearInterval(timerInterval);
+            secondsLeft = 300;
+            updateTimerDisplay();
+            switchState('state-start');
+        }
+    </script>
+</body>
+</html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>20260603</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
